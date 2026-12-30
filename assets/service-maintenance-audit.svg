@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative electrical maintenance audit</title>
+  <desc id="description">A maintenance checklist beside an electrical measurement display.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6f0f4"/>
+      <stop offset="1" stop-color="#f8fafb"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#718997" stroke-opacity=".14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#background)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <text x="54" y="58" fill="#995600" font-family="sans-serif" font-size="17" font-weight="600" letter-spacing="3">PREVENTIVE MAINTENANCE / AUDIT</text>
+  <rect x="218" y="113" width="422" height="422" rx="18" fill="#ffffff" stroke="#9eafb8" stroke-opacity=".8" stroke-width="3"/>
+  <rect x="244" y="138" width="370" height="70" rx="10" fill="#edf3f5"/>
+  <text x="268" y="169" fill="#995600" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="1">ASSET REVIEW</text>
+  <text x="268" y="190" fill="#324957" font-family="sans-serif" font-size="13">Electrical distribution / sample</text>
+  <g fill="none" stroke="#ffbf5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m268 253 9 9 17-20M268 326l9 9 17-20M268 399l9 9 17-20M268 472l9 9 17-20"/>
+  </g>
+  <g stroke="#8498a3" stroke-width="7" stroke-linecap="round">
+    <path d="M321 251h245M321 271h198M321 324h245M321 344h217M321 397h245M321 417h188M321 470h245M321 490h210"/>
+  </g>
+  <rect x="702" y="163" width="280" height="255" rx="18" fill="#ffffff" stroke="#9eafb8" stroke-opacity=".8" stroke-width="3"/>
+  <text x="730" y="198" fill="#536978" font-family="sans-serif" font-size="13" font-weight="600" letter-spacing="1">MEASUREMENT VIEW</text>
+  <path d="M744 347a98 98 0 0 1 196 0" fill="none" stroke="#d7e1e5" stroke-width="18" stroke-linecap="round"/>
+  <path d="M744 347a98 98 0 0 1 150-87" fill="none" stroke="#ffbf5b" stroke-width="18" stroke-linecap="round"/>
+  <path d="m842 337 56-74" stroke="#536978" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="842" cy="337" r="11" fill="#536978"/>
+  <text x="781" y="388" fill="#324957" font-family="sans-serif" font-size="15">Review readings</text>
+  <rect x="1023" y="211" width="115" height="190" rx="12" fill="#edf3f5" stroke="#9eafb8" stroke-width="2"/>
+  <path d="M1041 342h18l12-38 17 66 15-48 12 20h8" fill="none" stroke="#ffbf5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1041" y="254" fill="#536978" font-family="sans-serif" font-size="11" font-weight="600">POWER</text>
+  <text x="1041" y="274" fill="#536978" font-family="sans-serif" font-size="11" font-weight="600">QUALITY</text>
+  <text x="54" y="550" fill="#536978" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="2">TESTS AND OBSERVATIONS AGREED TO THE ASSET SCOPE</text>
+</svg>

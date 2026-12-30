@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative infrared thermography survey</title>
+  <desc id="description">Electrical switchgear with a thermal scan highlighting a warm connection.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6f0f4"/>
+      <stop offset="1" stop-color="#f8fafb"/>
+    </linearGradient>
+    <linearGradient id="thermal" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#164a75"/>
+      <stop offset=".48" stop-color="#36a5b1"/>
+      <stop offset=".76" stop-color="#ffc84f"/>
+      <stop offset="1" stop-color="#f36a39"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#718997" stroke-opacity=".14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#background)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <text x="54" y="58" fill="#995600" font-family="sans-serif" font-size="17" font-weight="600" letter-spacing="3">IR THERMOGRAPHY / ELECTRICAL ASSET</text>
+  <rect x="270" y="112" width="650" height="418" rx="18" fill="#ffffff" stroke="#9eafb8" stroke-opacity=".8" stroke-width="3"/>
+  <rect x="294" y="140" width="260" height="366" fill="#f3f7f8" stroke="#a9b8bf" stroke-width="2"/>
+  <rect x="570" y="140" width="326" height="366" fill="#edf3f5" stroke="#a9b8bf" stroke-width="2"/>
+  <g fill="#e2ebef" stroke="#8296a0" stroke-opacity=".7" stroke-width="2">
+    <rect x="316" y="163" width="216" height="82" rx="3"/>
+    <rect x="316" y="262" width="216" height="91" rx="3"/>
+    <rect x="316" y="370" width="216" height="112" rx="3"/>
+    <rect x="592" y="163" width="282" height="144" rx="3"/>
+    <rect x="592" y="324" width="282" height="158" rx="3"/>
+  </g>
+  <g stroke="#667d89" stroke-width="5" stroke-linecap="round">
+    <path d="M350 191h148M350 214h148M350 293h148M350 321h148M350 401h148M350 438h148"/>
+    <path d="M633 196v78M691 196v78M749 196v78M807 196v78"/>
+  </g>
+  <rect x="611" y="343" width="244" height="120" rx="3" fill="url(#thermal)" opacity=".92"/>
+  <path d="M632 406h90l33-35 42 17 38-28" fill="none" stroke="#fff1bc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="755" cy="370" r="20" fill="none" stroke="#fff4c9" stroke-width="3"/>
+  <circle cx="755" cy="370" r="5" fill="#fff4c9"/>
+  <path d="M774 357 936 278h140" fill="none" stroke="#ffbf5b" stroke-width="2"/>
+  <rect x="946" y="248" width="194" height="68" rx="10" fill="#ffffff" stroke="#c58a3d" stroke-opacity=".8"/>
+  <text x="963" y="275" fill="#995600" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="1">AREA OF INTEREST</text>
+  <text x="963" y="298" fill="#324957" font-family="sans-serif" font-size="14">Connection temperature</text>
+  <text x="54" y="550" fill="#536978" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="2">THERMAL PATTERNS SUPPORT MAINTENANCE REVIEW</text>
+</svg>
