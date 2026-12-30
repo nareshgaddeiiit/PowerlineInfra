@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative high-voltage insulator assessment</title>
+  <desc id="description">A transmission structure with a highlighted insulator string and inspection field.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcecf2"/>
+      <stop offset="1" stop-color="#f8fafb"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#718997" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <path d="m145 540 94-363 94 363M174 425h130M190 364h99M205 307h68M216 260h51M226 218h31" fill="none" stroke="#617986" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M190 364h99l-76-57h53l-43-47h34l-27-42M273 364h-99l76-57h-53l43-47h-34l27-42" fill="none" stroke="#617986" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M210 258H85m68 0h430m-465 107H46m258 0h270" fill="none" stroke="#607986" stroke-width="4"/>
+  <path d="M85 258c160 55 320 55 498 0M46 365c178 42 356 42 528 0" fill="none" stroke="#718997" stroke-width="3"/>
+  <path d="M558 165v270" stroke="#536978" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#087c99" stroke-width="4">
+    <ellipse cx="558" cy="197" rx="28" ry="12"/>
+    <ellipse cx="558" cy="229" rx="36" ry="12"/>
+    <ellipse cx="558" cy="261" rx="44" ry="12"/>
+    <ellipse cx="558" cy="293" rx="52" ry="12"/>
+    <ellipse cx="558" cy="325" rx="60" ry="12"/>
+    <ellipse cx="558" cy="357" rx="68" ry="12"/>
+    <ellipse cx="558" cy="389" rx="76" ry="12"/>
+  </g>
+  <path d="M635 283h116l67-65h153" fill="none" stroke="#995600" stroke-width="4"/>
+  <circle cx="558" cy="293" r="126" fill="none" stroke="#62cfe3" stroke-width="5" stroke-dasharray="14 12"/>
+  <rect x="867" y="161" width="230" height="126" rx="18" fill="#fff" stroke="#a9b8bf" stroke-width="3"/>
+  <path d="M902 235h42l23-37 32 55 29-34 28 17" fill="none" stroke="#087c99" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1054" cy="176" r="7" fill="#ffbf5b"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative power-quality measurement</title>
+  <desc id="description">A digital meter and voltage waveforms representing supply-quality checks.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4f0f4"/>
+      <stop offset="1" stop-color="#f8fafb"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#718997" stroke-opacity=".14"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#background)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <rect x="98" y="106" width="682" height="391" rx="24" fill="#fff" stroke="#9eafb8" stroke-width="3"/>
+  <rect x="128" y="136" width="622" height="277" rx="14" fill="#142b3a"/>
+  <g stroke="#c7dce4" stroke-opacity=".2">
+    <path d="M160 199h556M160 260h556M160 321h556M160 382h556"/>
+    <path d="M236 164v220M314 164v220M392 164v220M470 164v220M548 164v220M626 164v220"/>
+  </g>
+  <path d="M160 291c32 0 32-76 64-76s32 152 64 152 32-152 64-152 32 76 64 76 32-38 64-38 32 76 64 76 32-76 64-76 32 38 64 38" fill="none" stroke="#62e5ff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M160 344c34 0 34-34 68-34s34 68 68 68 34-68 68-68 34 34 68 34 34-18 68-18 34 36 68 36 34-36 68-36 34 18 64 18" fill="none" stroke="#ffbf5b" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <rect x="160" y="437" width="154" height="28" rx="14" fill="#eaf1f4"/>
+  <rect x="160" y="437" width="103" height="28" rx="14" fill="#087c99"/>
+  <g transform="translate(840 149)">
+    <rect width="250" height="310" rx="28" fill="#ffffff" stroke="#9eafb8" stroke-width="4"/>
+    <rect x="27" y="32" width="196" height="98" rx="13" fill="#173346"/>
+    <path d="M47 98h31l18-36 26 53 24-37 18 20 32-27" fill="none" stroke="#62e5ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="124" cy="197" r="44" fill="#eaf1f4" stroke="#a9b8bf" stroke-width="3"/>
+    <path d="m124 197 27-27" stroke="#995600" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="124" cy="197" r="7" fill="#995600"/>
+    <g fill="#cddbe0">
+      <circle cx="67" cy="274" r="9"/><circle cx="104" cy="274" r="9"/><circle cx="141" cy="274" r="9"/><circle cx="178" cy="274" r="9"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" role="img" aria-labelledby="title">
+  <title id="title">Powerline Infra</title>
+  <defs>
+    <linearGradient id="energy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16a8c7"/>
+      <stop offset=".58" stop-color="#1488a5"/>
+      <stop offset="1" stop-color="#d88924"/>
+    </linearGradient>
+    <linearGradient id="infra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bb6c16"/>
+      <stop offset="1" stop-color="#d28a28"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#738791" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m59 15-35 128 35-27 35 27L59 15ZM35 104h48M40 79h38M46 55h26M51 34h16" stroke-width="4"/>
+    <path d="M6 52h31m46 0h45M0 76h37m45 0h41M12 101h26m43 0h37" stroke-width="2.5"/>
+    <path d="m8 117 37-17-12 26 53-48-24 34 43-12" stroke="url(#energy)" stroke-width="6"/>
+  </g>
+  <text x="139" y="67" fill="#18384b" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="750" letter-spacing="-1.5">POWERLINE</text>
+  <text x="140" y="119" fill="url(#infra)" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="500" letter-spacing="7">INFRA</text>
+  <text x="302" y="105" fill="#536976" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="500" letter-spacing=".7">ELECTRICAL SOLUTIONS &amp;</text>
+  <text x="302" y="128" fill="#536976" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="500" letter-spacing=".7">THERMOGRAPHY</text>
+</svg>

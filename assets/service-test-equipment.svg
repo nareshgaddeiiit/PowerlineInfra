@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative electrical testing instruments</title>
+  <desc id="description">Portable electrical meters with measurement leads and a clamp meter.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4f0f4"/>
+      <stop offset="1" stop-color="#f8fafb"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#718997" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#background)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <path d="M329 158a118 118 0 0 1 236 0" fill="none" stroke="#637b88" stroke-width="22" stroke-linecap="round"/>
+  <path d="M349 158a98 98 0 0 1 196 0" fill="none" stroke="#b8cbd2" stroke-width="8" stroke-dasharray="12 12"/>
+  <rect x="297" y="147" width="300" height="350" rx="34" fill="#fff" stroke="#8fa3ad" stroke-width="4"/>
+  <rect x="334" y="186" width="226" height="112" rx="14" fill="#173346"/>
+  <path d="M358 258h38l22-43 31 64 24-40 28 18 34-35" fill="none" stroke="#62e5ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="447" cy="367" r="47" fill="#eaf1f4" stroke="#9eafb8" stroke-width="4"/>
+  <path d="m447 367 31-30" stroke="#995600" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="447" cy="367" r="8" fill="#995600"/>
+  <g fill="#c6d6dc">
+    <circle cx="356" cy="448" r="11"/><circle cx="399" cy="448" r="11"/><circle cx="442" cy="448" r="11"/><circle cx="485" cy="448" r="11"/><circle cx="528" cy="448" r="11"/>
+  </g>
+  <rect x="732" y="190" width="196" height="305" rx="30" fill="#fff" stroke="#8fa3ad" stroke-width="4"/>
+  <rect x="758" y="220" width="144" height="91" rx="12" fill="#173346"/>
+  <path d="M777 281h27l16-30 20 43 21-26 16 13 13-21" fill="none" stroke="#ffbf5b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="830" cy="376" r="34" fill="#eaf1f4" stroke="#9eafb8" stroke-width="4"/>
+  <path d="M830 376v-21m0 21 19 14" stroke="#536978" stroke-width="6" stroke-linecap="round"/>
+  <path d="M350 497c-30 64-10 73 79 73s111-27 79-74M811 495c-5 53-69 82-144 81-66 0-95-19-74-72" fill="none" stroke="#536978" stroke-width="5"/>
+  <path d="M430 570v22m-8-7 8 7 8-7M785 570v22m-8-7 8 7 8-7" fill="none" stroke="#995600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,5 +1,70 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
+const serviceGrid = document.querySelector(".service-grid");
+const serviceCards = [...document.querySelectorAll(".service-card")];
+const serviceFilterReset = document.querySelector(".service-filter-reset");
+const serviceSwipeHint = document.querySelector(".service-swipe-hint");
+const serviceCarousel = document.querySelector(".service-carousel-tools");
+const serviceCarouselProgress = document.querySelector(".service-carousel-progress");
+const serviceCarouselFill = serviceCarouselProgress.querySelector("span");
+const serviceScrollButtons = [...document.querySelectorAll("[data-service-scroll]")];
+
+function updateServiceCarouselControls() {
+  const maxScroll = Math.max(0, serviceGrid.scrollWidth - serviceGrid.clientWidth);
+  const progress = maxScroll === 0 ? 1 : Math.min(Math.max(serviceGrid.scrollLeft / maxScroll, 0), 1);
+  serviceCarouselFill.style.transform = `scaleX(${progress})`;
+  serviceCarouselProgress.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+
+  serviceScrollButtons.forEach((button) => {
+    const direction = Number(button.dataset.serviceScroll);
+    button.disabled = maxScroll <= 1 || (direction < 0
+      ? serviceGrid.scrollLeft <= 1
+      : serviceGrid.scrollLeft >= maxScroll - 1);
+  });
+}
+
+function showService(serviceId) {
+  const selectedService = document.getElementById(serviceId);
+  if (!(selectedService instanceof HTMLElement) || !serviceCards.includes(selectedService)) {
+    throw new Error(`Service navigation target not found: #${serviceId}`);
+  }
+
+  serviceCards.forEach((card) => {
+    card.hidden = card !== selectedService;
+  });
+  serviceGrid.classList.add("is-filtered");
+  serviceCarousel.classList.add("is-filtered");
+  serviceGrid.scrollLeft = 0;
+  serviceFilterReset.hidden = false;
+  serviceSwipeHint.hidden = true;
+  selectedService.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function showAllServices() {
+  serviceCards.forEach((card) => {
+    card.hidden = false;
+  });
+  serviceGrid.classList.remove("is-filtered");
+  serviceCarousel.classList.remove("is-filtered");
+  serviceGrid.scrollLeft = 0;
+  serviceFilterReset.hidden = true;
+  serviceSwipeHint.hidden = false;
+  updateServiceCarouselControls();
+}
+
+function syncServiceFilterWithLocation() {
+  const selectedService = serviceCards.find((card) => `#${card.id}` === window.location.hash);
+  if (selectedService) {
+    showService(selectedService.id);
+  } else {
+    showAllServices();
+  }
+}
+
+window.addEventListener("popstate", syncServiceFilterWithLocation);
+if (serviceCards.some((card) => `#${card.id}` === window.location.hash)) {
+  syncServiceFilterWithLocation();
+}
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
@@ -8,11 +73,79 @@ menuToggle.addEventListener("click", () => {
 });
 
 navigation.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) {
-    menuToggle.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
+  const link = event.target instanceof Element ? event.target.closest("a") : null;
+  if (!(link instanceof HTMLAnchorElement) || !navigation.contains(link)) {
+    return;
+  }
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  navigation.classList.remove("is-open");
+  navigation.querySelectorAll(".nav-dropdown[open]").forEach((dropdown) => {
+    dropdown.open = false;
+  });
+
+  if (link.dataset.service) {
+    event.preventDefault();
+    if (window.location.hash !== link.hash) {
+      window.history.pushState(null, "", link.hash);
+    }
+    showService(link.dataset.service);
+    return;
+  }
+
+  if (link.hasAttribute("data-show-all-services")) {
+    event.preventDefault();
+    if (window.location.hash !== link.hash) {
+      window.history.pushState(null, "", link.hash);
+    }
+    showAllServices();
+    document.querySelector("#services").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  if (link.dataset.industry) {
+    event.preventDefault();
+    const industryButton = document.getElementById(link.hash.slice(1));
+    if (!(industryButton instanceof HTMLButtonElement)) {
+      throw new Error(`Industry navigation target not found: ${link.hash}`);
+    }
+
+    if (window.location.hash !== link.hash) {
+      window.history.pushState(null, "", link.hash);
+    }
+    industryButton.scrollIntoView({ behavior: "smooth", block: "center" });
+    industryButton.click();
   }
 });
+
+serviceFilterReset.addEventListener("click", () => {
+  if (window.location.hash !== "#services") {
+    window.history.pushState(null, "", "#services");
+  }
+  showAllServices();
+  document.querySelector("#services").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+serviceGrid.addEventListener("scroll", updateServiceCarouselControls, { passive: true });
+window.addEventListener("resize", updateServiceCarouselControls);
+serviceCarousel.addEventListener("click", (event) => {
+  const button = event.target instanceof Element ? event.target.closest("[data-service-scroll]") : null;
+  if (!(button instanceof HTMLButtonElement)) {
+    return;
+  }
+
+  const firstService = serviceCards.find((card) => !card.hidden);
+  if (!firstService) {
+    return;
+  }
+
+  const gap = Number.parseFloat(window.getComputedStyle(serviceGrid).columnGap) || 0;
+  serviceGrid.scrollBy({
+    left: Number(button.dataset.serviceScroll) * (firstService.getBoundingClientRect().width + gap),
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
+});
+updateServiceCarouselControls();
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 
@@ -24,6 +157,7 @@ const industryDetails = {
       "Assembly and production plants",
       "Process manufacturing facilities and workshops",
       "Plant substations, motor control centres, and electrical rooms",
+      "Motor-control centres and plant distribution boards",
     ],
     focus: [
       "Thermography of accessible panels, switchgear, and connections",
@@ -38,6 +172,7 @@ const industryDetails = {
       "Office towers and business parks",
       "Shopping centres and mixed-use developments",
       "Building electrical rooms and backup-power areas",
+      "Electrical rooms serving HVAC, lifts, and backup power",
     ],
     focus: [
       "Thermal checks of accessible electrical distribution equipment",
@@ -52,6 +187,7 @@ const industryDetails = {
       "Substations and switching facilities",
       "Transmission and distribution installations",
       "Utility operations and maintenance facilities",
+      "Protection, control, and metering equipment at grid facilities",
     ],
     focus: [
       "HT line stringing, erection, and infrastructure activities",
@@ -66,6 +202,7 @@ const industryDetails = {
       "Utility-scale solar farms",
       "Inverter and transformer stations",
       "Plant switchyards, feeders, and interconnection equipment",
+      "Wind generation and collector-substation equipment",
     ],
     focus: [
       "Thermal checks of accessible electrical connections and equipment",
@@ -80,6 +217,7 @@ const industryDetails = {
       "Data halls and server facilities",
       "UPS, battery, and backup-power rooms",
       "HT/LT switchgear and electrical distribution areas",
+      "Cooling-plant electrical distribution and mechanical systems",
     ],
     focus: [
       "Thermography of accessible switchgear, panels, and connections",
@@ -165,6 +303,12 @@ industryDialog.addEventListener("keydown", (event) => {
 });
 
 const developmentDialog = document.querySelector("#development-dialog");
+const clientsDialog = document.querySelector("#clients-dialog");
+
+document.querySelector("[data-open-clients]").addEventListener("click", (event) => {
+  event.preventDefault();
+  clientsDialog.showModal();
+});
 
 document.querySelectorAll(".nav-cta").forEach((button) => {
   button.addEventListener("click", (event) => {
@@ -178,6 +322,13 @@ developmentDialog.querySelector(".development-dialog-close").addEventListener("c
 });
 developmentDialog.querySelector(".development-dialog-done").addEventListener("click", () => {
   developmentDialog.close();
+});
+
+clientsDialog.querySelector(".development-dialog-close").addEventListener("click", () => {
+  clientsDialog.close();
+});
+clientsDialog.querySelector(".development-dialog-done").addEventListener("click", () => {
+  clientsDialog.close();
 });
 
 document.querySelector("#enquiry-form").addEventListener("submit", (event) => {
